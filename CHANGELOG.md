@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.3.1](https://github.com/death-joke/stardew-helper/compare/v1.3.0...v1.3.1) (2026-12-28)
+
+### Bug Fixes
+
+* **docker:** corrige les CVE de l'image ([#8](https://github.com/death-joke/stardew-helper/issues/8)) ([f718e5f](https://github.com/death-joke/stardew-helper/commit/f718e5fd507b04c5d046d4cd58e48d9cab04b413))
+
 ## [1.3.0](https://github.com/death-joke/stardew-helper/compare/v1.2.0...v1.3.0) (2026-11-05)
 
 ### Features
