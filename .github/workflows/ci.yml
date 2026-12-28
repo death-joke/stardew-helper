@@ -38,12 +38,18 @@ jobs:
 
   # Construit l'image sans la publier : attrape un Dockerfile cassé avant la fusion.
   # Les deux architectures sont construites ; l'app l'est une seule fois (voir Dockerfile),
-  # donc pas d'émulation et le coût de la seconde architecture est négligeable.
+  # seul le `apk upgrade` de l'image finale est émulé pour arm64.
   docker:
     name: Docker build (sans publication)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+
+      # Nécessaire au `apk upgrade` de l'étape finale pour arm64.
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v4
+        with:
+          platforms: arm64
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4
@@ -52,6 +58,8 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           context: .
+          # Sans cela, le cache rejouerait un ancien `apk upgrade`.
+          no-cache-filters: runtime
           push: false
           platforms: linux/amd64,linux/arm64
           cache-from: type=gha,scope=stardew-helper
